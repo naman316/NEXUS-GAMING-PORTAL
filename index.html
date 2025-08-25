@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus Gaming Portal</title>
+  <meta name="description" content="Nexus Gaming Portal - News, reviews, free & premium games, store and community." />
+  <link rel="canonical" href="https://example.com" />
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Optional Tailwind theme accents (violet + pink) */
+    :root {
+      --brand1: #7c3aed; /* violet-600 */
+      --brand2: #ec4899; /* pink-500 */
+      --bg1: #0b0b13;
+      --bg2: #111122;
+    }
+    html { scroll-behavior: smooth; }
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a12] text-gray-100 antialiased">
+
+  <!-- Top Nav -->
+  <header class="fixed top-0 inset-x-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="h-16 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-2">
+          <span class="text-2xl font-extrabold bg-gradient-to-r from-violet-500 to-pink-500 bg-clip-text text-transparent tracking-widest">NEXUS</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#home" class="hover:text-white text-gray-300">Home</a>
+          <a href="#games" class="hover:text-white text-gray-300">Games</a>
+          <a href="#free-games" class="hover:text-white text-gray-300">Free Games</a>
+          <a href="#news" class="hover:text-white text-gray-300">News</a>
+          <a href="#tournaments" class="hover:text-white text-gray-300">Tournaments</a>
+          <a href="#store" class="hover:text-white text-gray-300">Store</a>
+          <a href="#community" class="hover:text-white text-gray-300">Community</a>
+          <a href="#contacts" class="hover:text-white text-gray-300">Contacts</a>
+          <button id="cartButton" class="relative px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 transition">
+            Cart <span id="cartCount" class="ml-1 text-xs inline-block px-1.5 py-0.5 rounded bg-pink-500">0</span>
+          </button>
+        </nav>
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10">
+          <svg width="24" height="24" fill="none" class="text-gray-200"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5">
+      <div class="px-4 py-3 flex flex-col gap-2 text-sm">
+        <a href="#home" class="py-2 text-gray-300 hover:text-white">Home</a>
+        <a href="#games" class="py-2 text-gray-300 hover:text-white">Games</a>
+        <a href="#free-games" class="py-2 text-gray-300 hover:text-white">Free Games</a>
+        <a href="#news" class="py-2 text-gray-300 hover:text-white">News</a>
+        <a href="#tournaments" class="py-2 text-gray-300 hover:text-white">Tournaments</a>
+        <a href="#store" class="py-2 text-gray-300 hover:text-white">Store</a>
+        <a href="#community" class="py-2 text-gray-300 hover:text-white">Community</a>
+        <a href="#contacts" class="py-2 text-gray-300 hover:text-white">Contacts</a>
+        <button id="cartButtonMobile" class="mt-2 px-3 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Cart
+          <span id="cartCountMobile" class="ml-1 text-xs inline-block px-1.5 py-0.5 rounded bg-pink-500">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Home -->
+  <section id="home" class="relative pt-32 pb-20">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-violet-950 via-[#0a0a12] to-pink-900/20"></div>
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+            Dive into the <span class="bg-gradient-to-r from-violet-500 to-pink-500 bg-clip-text text-transparent">Ultimate Gaming Universe</span>
+          </h1>
+          <p class="mt-4 text-gray-300 text-lg">Explore 130+ games, discover news, join community tournaments, and grab epic deals — all in one place.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#games" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 transition font-medium">Browse Games</a>
+            <a href="#store" class="px-5 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 transition font-medium">Shop Deals</a>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-4">
+          <img src="images/hero-banner.jpg" alt="Gaming Neon Setup" class="rounded-2xl w-full h-[340px] object-cover" />
+        </div>
+      </div>
+      <!-- quick stats -->
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass p-4 rounded-2xl text-center">
+          <div class="text-3xl font-extrabold">130+</div>
+          <div class="text-sm text-gray-400">Games</div>
+        </div>
+        <div class="glass p-4 rounded-2xl text-center">
+          <div class="text-3xl font-extrabold">24/7</div>
+          <div class="text-sm text-gray-400">News Updates</div>
+        </div>
+        <div class="glass p-4 rounded-2xl text-center">
+          <div class="text-3xl font-extrabold">5K+</div>
+          <div class="text-sm text-gray-400">Community Members</div>
+        </div>
+        <div class="glass p-4 rounded-2xl text-center">
+          <div class="text-3xl font-extrabold">50+</div>
+          <div class="text-sm text-gray-400">Weekly Deals</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section id="games" class="py-16 bg-gradient-to-b from-[#0a0a12] to-[#0f0f19]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Games</h2>
+          <p class="text-gray-400">All premium & popular titles.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <input id="searchAll" type="search" placeholder="Search games..." class="w-56 md:w-72 px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:outline-none" />
+          <select id="filterAll" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="all">All Genres</option>
+          </select>
+          <select id="sortAll" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="popular">Most Popular</option>
+            <option value="price-asc">Price: Low→High</option>
+            <option value="price-desc">Price: High→Low</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="games-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Populated by script.js using gamesData.js -->
+      </div>
+      <div class="text-center mt-8">
+        <button id="loadMoreAll" class="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Games -->
+  <section id="free-games" class="py-16 bg-[#0f0f19]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Free Games</h2>
+          <p class="text-gray-400">Play without paying a cent.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <input id="searchFree" type="search" placeholder="Search free games..." class="w-56 md:w-72 px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus:outline-none" />
+          <select id="filterFree" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="all">All Genres</option>
+          </select>
+          <select id="sortFree" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="popular">Most Popular</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="free-games-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Populated by script.js from gamesData.js (free:true) -->
+      </div>
+      <div class="text-center mt-8">
+        <button id="loadMoreFree" class="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="py-16 bg-gradient-to-b from-[#0f0f19] to-[#141425]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">News</h2>
+          <p class="text-gray-400">Latest updates from the gaming world.</p>
+        </div>
+        <a href="#tournaments" class="text-sm text-pink-400 hover:text-pink-300">See Tournaments →</a>
+      </div>
+      <div id="news-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Optional: you can render news cards dynamically in script.js -->
+        <article class="glass rounded-2xl overflow-hidden">
+          <img src="images/news-1.jpg" alt="News 1" class="w-full h-44 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Studio unveils next-gen RPG teaser</h3>
+            <p class="text-sm text-gray-400 mt-2">First look at the breathtaking world design and combat...</p>
+            <div class="mt-3 text-xs text-gray-500">2h ago • 5 min read</div>
+          </div>
+        </article>
+        <article class="glass rounded-2xl overflow-hidden">
+          <img src="images/news-2.jpg" alt="News 2" class="w-full h-44 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Big balance patch lands tonight</h3>
+            <p class="text-sm text-gray-400 mt-2">Community-requested changes finally arrive across modes...</p>
+            <div class="mt-3 text-xs text-gray-500">5h ago • 3 min read</div>
+          </div>
+        </article>
+        <article class="glass rounded-2xl overflow-hidden">
+          <img src="images/news-3.jpg" alt="News 3" class="w-full h-44 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Indie darling hits 1M players</h3>
+            <p class="text-sm text-gray-400 mt-2">Surprise smash success breaks records on launch week...</p>
+            <div class="mt-3 text-xs text-gray-500">1d ago • 4 min read</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tournaments -->
+  <section id="tournaments" class="py-16 bg-[#141425]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Tournaments & Esports</h2>
+          <p class="text-gray-400">Upcoming brackets, prize pools and sign-ups.</p>
+        </div>
+        <button id="notifyBtn" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700">Notify Me</button>
+      </div>
+      <div id="tournaments-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Example tournament cards -->
+        <div class="glass rounded-2xl p-5">
+          <div class="text-sm text-gray-400">Feb 28 — Online</div>
+          <h3 class="mt-1 font-bold text-lg">Valorant Clash Cup</h3>
+          <p class="text-sm text-gray-400 mt-2">5v5 | $10,000 Pool</p>
+          <button class="mt-4 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Register</button>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-sm text-gray-400">Mar 05 — NA</div>
+          <h3 class="mt-1 font-bold text-lg">Apex Legends Open</h3>
+          <p class="text-sm text-gray-400 mt-2">Trios | $7,500 Pool</p>
+          <button class="mt-4 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Register</button>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-sm text-gray-400">Mar 22 — EU</div>
+          <h3 class="mt-1 font-bold text-lg">Rocket League Series</h3>
+          <p class="text-sm text-gray-400 mt-2">3v3 | $5,000 Pool</p>
+          <button class="mt-4 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Register</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store -->
+  <section id="store" class="py-16 bg-gradient-to-b from-[#141425] to-[#18182a]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Store</h2>
+          <p class="text-gray-400">Grab your favorite titles & bundles.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <select id="storeFilter" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="all">All</option>
+            <option value="under20">Under $20</option>
+            <option value="under40">Under $40</option>
+            <option value="premium">Premium</option>
+          </select>
+          <select id="storeSort" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low→High</option>
+            <option value="price-desc">Price: High→Low</option>
+          </select>
+        </div>
+      </div>
+      <div id="store-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Populated by script.js from gamesData.js (store-enabled) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section id="community" class="py-16 bg-[#18182a]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Community</h2>
+          <p class="text-gray-400">Share clips, tips & find squads.</p>
+        </div>
+        <a href="#contacts" class="text-sm text-pink-400 hover:text-pink-300">Join the Discord →</a>
+      </div>
+
+      <!-- Post composer -->
+      <div class="glass rounded-2xl p-4">
+        <form id="postForm" class="grid md:grid-cols-6 gap-3">
+          <input id="postName" type="text" placeholder="Your name" class="md:col-span-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10" required />
+          <input id="postTitle" type="text" placeholder="Post title" class="md:col-span-4 px-3 py-2 rounded-lg bg-white/5 border border-white/10" required />
+          <textarea id="postBody" rows="3" placeholder="Share your thoughts..." class="md:col-span-6 px-3 py-2 rounded-lg bg-white/5 border border-white/10" required></textarea>
+          <button class="md:col-span-6 justify-self-start px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700">Publish</button>
+        </form>
+      </div>
+
+      <!-- Posts -->
+      <div id="community-feed" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Filled by script.js (localStorage demo feed) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="py-16 bg-gradient-to-b from-[#18182a] to-[#1d1d32]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-3xl font-extrabold">Contact Us</h2>
+          <p class="text-gray-400 mt-2">Questions, press, partnerships — drop us a line.</p>
+          <div class="mt-6 space-y-3 text-gray-300">
+            <div>📧 support@nexus.example</div>
+            <div>📍 77 Neon Ave, Night City, NC</div>
+            <div>🕘 Mon–Fri, 9am–6pm</div>
+          </div>
+          <div class="mt-6">
+            <iframe class="w-full h-56 rounded-2xl glass" loading="lazy" src="https://maps.google.com/maps?q=San%20Francisco&t=&z=13&ie=UTF8&iwloc=&output=embed" title="Map"></iframe>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <form id="contactForm" class="grid gap-3">
+            <input type="text" id="cName" placeholder="Your name" required class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" />
+            <input type="email" id="cEmail" placeholder="Your email" required class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" />
+            <select id="cTopic" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+              <option value="support">Support</option>
+              <option value="press">Press</option>
+              <option value="partnerships">Partnerships</option>
+              <option value="other">Other</option>
+            </select>
+            <textarea id="cMsg" rows="5" placeholder="How can we help?" required class="px-3 py-2 rounded-lg bg-white/5 border border-white/10"></textarea>
+            <button class="px-5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700">Send Message</button>
+            <p id="contactStatus" class="text-sm text-gray-400"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Newsletter -->
+  <footer class="py-12 bg-[#1d1d32] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div>
+          <div class="text-2xl font-extrabold bg-gradient-to-r from-violet-500 to-pink-500 bg-clip-text text-transparent">NEXUS</div>
+          <p class="text-gray-400 mt-2">Your portal to everything games: news, free titles, pro tips and the best deals.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a href="#games" class="hover:text-white">Games</a></li>
+            <li><a href="#free-games" class="hover:text-white">Free Games</a></li>
+            <li><a href="#store" class="hover:text-white">Store</a></li>
+            <li><a href="#tournaments" class="hover:text-white">Tournaments</a></li>
+            <li><a href="#community" class="hover:text-white">Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Newsletter</h4>
+          <form id="newsletterForm" class="flex gap-2">
+            <input type="email" id="nlEmail" placeholder="you@email.com" required class="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+            <button class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700">Subscribe</button>
+          </form>
+          <p id="nlStatus" class="text-sm text-gray-400 mt-2"></p>
+        </div>
+      </div>
+      <div class="mt-8 text-xs text-gray-500">&copy; <span id="year"></span> Nexus Gaming. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-[360px] max-w-[90vw] translate-x-full transition-transform duration-300 bg-[#0f0f19] border-l border-white/10 z-[60]">
+    <div class="h-16 px-4 flex items-center justify-between bg-black/30 border-b border-white/10">
+      <h3 class="font-bold text-lg">Your Cart</h3>
+      <button id="cartClose" class="w-10 h-10 grid place-items-center rounded-lg bg-white/5 hover:bg-white/10">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="text-gray-200"><path fill="currentColor" d="M6.225 4.811L4.811 6.225L10.586 12L4.811 17.775L6.225 19.189L12 13.414L17.775 19.189L19.189 17.775L13.414 12L19.189 6.225L17.775 4.811L12 10.586z"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="p-4 overflow-y-auto h-[calc(100%-9rem)]">
+      <!-- Filled by cart.js -->
+    </div>
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-sm text-gray-400">Subtotal</span>
+        <span id="cartSubtotal" class="font-bold">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="w-full px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden px-4 py-2 rounded-xl bg-black/80 border border-white/10 text-sm z-[70]"></div>
+
+  <!-- NoScript -->
+  <noscript>
+    <div class="fixed inset-0 z-[100] bg-black/90 text-white grid place-items-center p-6">
+      <div class="max-w-lg text-center">
+        <h2 class="text-2xl font-bold mb-3">JavaScript is required</h2>
+        <p>Please enable JavaScript to browse games, use the store and interact with the community.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Scripts (order matters) -->
+  <script src="gamesData.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="script.js" defer></script>
+  <script>
+    // minimal inline to set year quickly
+    document.addEventListener('DOMContentLoaded', () => {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
